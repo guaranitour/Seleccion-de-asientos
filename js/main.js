@@ -16,9 +16,6 @@
 })();
 
 async function start() {
-  await Auth.init();
-  updateStaffEntryPoint();
-
   window.addEventListener('popstate', () => {
     if (ROUTER_DRIVING) return;
     if (isProgrammaticHashChange()) return; // ya lo maneja quien llamó a setHash()

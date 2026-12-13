@@ -65,7 +65,7 @@ body[data-view="view-tahyi"] .topbar{ overflow:hidden; }
 #view-tahyi .home-eyebrow{ color:var(--tahyi); }
 
 .tahyi-hero-photo{ background:var(--tahyi-bg); }
-/* Con foto cargada desde el panel, la ilustración sobra. */
+/* Con foto cargada desde la app del staff, la ilustración sobra. */
 .tahyi-hero-photo.con-foto .tahyi-hero-art{ display:none; }
 .tahyi-tag{
   position:absolute; top:14px; left:14px; z-index:1;

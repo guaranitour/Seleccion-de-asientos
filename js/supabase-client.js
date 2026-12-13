@@ -14,16 +14,13 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 // etc.) puedan usar la variable global "supabase" y que tenga
 // realmente los métodos .from(), .rpc(), .channel(), etc.
 //
-// storageKey: por defecto, Supabase guarda la sesión en localStorage
-// bajo una clave fija ("sb-<project-ref>-auth-token"). Como Guarani
-// Tour App y esta app viven en el mismo dominio (guaranitour.github.io)
-// y usan el MISMO proyecto Supabase, sin esto ambas apps pisan la
-// misma entrada de localStorage y se invalidan la sesión mutuamente.
-// Con una storageKey propia, cada app tiene su sesión completamente
-// independiente, aunque compartan dominio y proyecto.
+// La web pública no tiene inicio de sesión: siempre consulta como anónimo.
+// No guarda ni recupera sesiones, y borra la que haya quedado de antes.
+try { localStorage.removeItem('sb-reservas-auth-token'); } catch (e) {}
+
 const supabaseInstance = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   db: { schema: 'reservas' },
-  auth: { storageKey: 'sb-reservas-auth-token' }
+  auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
 });
 
 window.supabase = supabaseInstance;

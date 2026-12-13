@@ -15,12 +15,8 @@ en el schema `reservas` (separado de `public`/`guarani_tour`).
 - Sincronización en tiempo real (Supabase Realtime) — si alguien reserva
   un asiento mientras otra persona lo está mirando, se refleja al instante
 
-❌ No incluido (próxima fase):
-- Login staff / admin (Google OAuth)
-- Panel de control interno (mover, liberar, ver ocupación)
-- Editor de estructura de asientos (agregar/quitar filas, habilitar/inhabilitar)
-- Crear viaje desde la UI (por ahora se carga por SQL, ver abajo)
-- Exportar PDF
+La gestión del staff (viajes, ocupación, estructura, listas y contenido) se hace
+desde Guarani Tour App, no desde este sitio.
 
 ## Setup
 

@@ -6,8 +6,7 @@
 /**
  * Cuenta cuántos "lugares numerables" (asientos no inhabilitados, uno por
  * casillero A/B/C/D de cada fila) tiene una planta, para poder correr la
- * numeración de la siguiente planta. Mismo criterio que usa
- * view-passenger-list.js para la lista de pasajeros.
+ * numeración de la siguiente planta.
  */
 function _countNumerableSeats(rows) {
   const rowsMap = new Map();

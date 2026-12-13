@@ -2,7 +2,7 @@
 // view-tahyi.js — TAHÝI, iniciativa social y comunitaria (/tahyi)
 // ============================================================
 // Lo fijo (ejes) y los valores por defecto de la portada están en index.html. Lo editable
-// sale de Panel › Inicio (tablas reservas.tahyi_*): "Próximas acciones",
+// sale de la app del staff (tablas reservas.tahyi_*): "Próximas acciones",
 // "Galería" y "Aliados" se ocultan si no tienen nada cargado.
 
 let _tahyiWhatsapp = '';

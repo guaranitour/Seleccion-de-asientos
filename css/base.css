@@ -215,7 +215,7 @@ input{ border:1px solid #e5e7eb; border-radius:10px; padding:12px; font-size:1re
 }
 .overlay.show{ opacity:1; pointer-events:auto; }
 /* Variante para el arranque de la SPA (ver main.js/start()): cubre el hueco
-   vacío que antes quedaba bajo el header mientras Auth.init()/routeTo()
+   vacío que antes quedaba bajo el header mientras routeTo()
    resuelven la vista inicial. Arranca debajo del topbar (mismo alto que
    .app) en vez de taparlo entero, para no ocultar el logo que ya está
    animándose ahí arriba. Visible desde el primer paint vía HTML, sin

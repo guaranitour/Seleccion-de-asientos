@@ -57,7 +57,7 @@ const Api = {
   },
 
   /**
-   * Contenido editable del inicio (Panel › Inicio). La RLS ya filtra lo
+   * Contenido editable del inicio (desde la app del staff). La RLS ya filtra lo
    * inactivo y los avisos fuera de su vigencia para el público.
    */
   async getInicioContenido() {
@@ -158,37 +158,6 @@ const Api = {
       if (status === 'SUBSCRIBED' && presence && presence.onReady) presence.onReady();
     });
     return channel;
-  },
-
-  /**
-   * Busca pasajeros ya cargados en la base de clientes (public.pasajeros)
-   * para autocompletar el formulario de reserva cuando el staff está
-   * logueado. Depende 100% de RLS: la tabla solo es visible para
-   * auth.email() presente en staff con status 'enabled' — no filtramos
-   * nada acá, Postgres ya lo hace. Si quien llama no es staff válido,
-   * simplemente vuelve una lista vacía (o error de permiso), nunca datos.
-   *
-   * No se llama nunca si Auth.isAuthorized() es false: el input de
-   * autocomplete ni siquiera se muestra a un visitante anónimo.
-   */
-  async buscarPasajeros(query) {
-    const q = (query || '').trim();
-    if (q.length < 3) return []; // evita ida y vuelta por cada tecla + scrape letra a letra
-
-    const { data, error } = await supabase
-      .schema('public')
-      .from('pasajeros')
-      .select('"Pasajero", "Documento de Identidad"') // comillas dobles obligatorias: PostgREST
-                                                        // recorta espacios de nombres de columna
-                                                        // si no van entre comillas dentro del string
-      .ilike('Pasajero', `%${q}%`)
-      .limit(8);
-
-    if (error) {
-      console.error('[buscarPasajeros]', error);
-      return []; // fallo silencioso: el autocomplete es una ayuda, no algo crítico
-    }
-    return data || [];
   },
 
   /**

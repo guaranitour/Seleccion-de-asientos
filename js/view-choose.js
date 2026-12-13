@@ -51,7 +51,7 @@ async function loadViajes() {
   }
 }
 
-/** Link "Escribinos por WhatsApp" del pie: solo si hay número cargado en el panel. */
+/** Link "Escribinos por WhatsApp" del pie: solo si hay número cargado en la app del staff. */
 async function _loadReservasWhatsapp() {
   const link = document.getElementById('rvWhatsapp');
   if (!link) return;

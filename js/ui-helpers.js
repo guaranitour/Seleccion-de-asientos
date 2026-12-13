@@ -2,8 +2,6 @@
 // ui-helpers.js — Helpers de UI compartidos por todas las vistas
 // ============================================================
 
-const STAFF_VIEW_IDS = ['view-staff-login', 'view-panel', 'view-control', 'view-editor', 'view-passenger-list', 'view-panel-inicio'];
-
 function showView(id) {
   document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
   const el = document.getElementById(id);
@@ -15,12 +13,6 @@ function showView(id) {
   if (typeof closeNavDrawer === 'function') closeNavDrawer();
   if (typeof syncNavDrawerCurrent === 'function') syncNavDrawerCurrent(id);
   document.body.dataset.view = id; // usado por CSS (ej. botón flotante de WhatsApp solo en el inicio)
-
-  // Fallback por si el navegador no soporta el selector :has() usado en
-  // panel.css para esconder el botón flotante de staff dentro de sus
-  // propias vistas (login/panel/control/editor).
-  const staffBtn = document.getElementById('staffEntryBtn');
-  if (staffBtn) staffBtn.classList.toggle('hidden', STAFF_VIEW_IDS.includes(id));
 }
 
 function toast(msg) {

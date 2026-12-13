@@ -210,3 +210,18 @@
 .hold-pill[hidden]{ display:none; }
 #view-reserve .hold-pill{ display:flex; width:max-content; max-width:100%; margin:0 auto 12px; }
 #view-reserve .hold-pill[hidden]{ display:none; }
+
+/* ===== Hoja inferior (elegir planta y parentesco) ===== */
+.action-sheet{
+  position:fixed; inset:0; background:rgba(17,24,39,.4); z-index:100;
+  display:flex; align-items:flex-end; opacity:0; pointer-events:none; transition:opacity .18s ease;
+}
+.action-sheet.show{ opacity:1; pointer-events:auto; }
+.action-sheet-content{
+  background:#fff; border-radius:18px 18px 0 0; padding:20px; width:100%;
+  max-width:560px; margin:0 auto; transform:translateY(12px); transition:transform .18s ease;
+}
+.action-sheet.show .action-sheet-content{ transform:translateY(0); }
+.sheet-seat-code{ font-weight:800; font-size:1.05rem; }
+.sheet-seat-pasajero{ color:var(--muted); font-size:.9rem; margin-bottom:16px; }
+.action-sheet-content .btn{ width:100%; margin-bottom:8px; }

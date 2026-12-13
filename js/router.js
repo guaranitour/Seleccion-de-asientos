@@ -200,29 +200,6 @@ async function routeTo(path) {
       return;
     }
 
-    if (head.toLowerCase() === 'panel') {
-      if (!Auth.isAuthorized()) { goStaffLogin(); return; }
-      const sub = (segs[1] || '').toLowerCase();
-      if (sub === 'inicio' && Auth.isAdmin()) { await goPanelInicio(); return; }
-      if (sub === 'control' && segs[2]) {
-        const viajes = await ApiAdmin.getAllViajes();
-        const viaje = viajes.find(v => slugify(v.nombre) === slugify(segs[2]));
-        if (viaje) { await goControl(viaje); return; }
-      }
-      if (sub === 'editor' && segs[2]) {
-        const viajes = await ApiAdmin.getAllViajes();
-        const viaje = viajes.find(v => slugify(v.nombre) === slugify(segs[2]));
-        if (viaje) { await goEditor(viaje); return; }
-      }
-      if (sub === 'lista' && segs[2]) {
-        const viajes = await ApiAdmin.getAllViajes();
-        const viaje = viajes.find(v => slugify(v.nombre) === slugify(segs[2]));
-        if (viaje) { await goPassengerList(viaje); return; }
-      }
-      await goPanel();
-      return;
-    }
-
     // Nombre de viaje "plano" — solo puede llegar aquí por una entrada de
     // historial vieja (de antes de esta corrección) o un enlace directo.
     // No es una vista real de la app: la intención siempre es volver a

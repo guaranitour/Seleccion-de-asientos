@@ -2,7 +2,7 @@
 // view-home.js — Página de inicio
 // ============================================================
 // "Próximos viajes" sale de reservas.viajes (publicado_inicio = true).
-// El resto se edita en Panel › Inicio (tablas reservas.inicio_*); los
+// El resto se edita en la app del staff (tablas reservas.inicio_*); los
 // bloques vacíos se ocultan.
 
 let _homeCountdownTimer = null;

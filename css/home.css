@@ -353,7 +353,7 @@
 }
 #basesParentescoLabel{ color: var(--text); }
 
-/* ===== Bottom-sheet genérico (mismo patrón que floorSheet/seatActionSheet) =====
+/* ===== Bottom-sheet genérico (mismo patrón que floorSheet/parentescoSheet) =====
    Se declara acá porque view-bases.js/index.html lo necesitan y el resto
    de .action-sheet vive en croquis.css. Si croquis.css ya define estas
    clases, esta regla es idéntica en intención y no debería chocar. */
